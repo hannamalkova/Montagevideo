@@ -2,7 +2,8 @@
 usage: xmas_pipeline.py NAME=DRIVE_ID ...   (outputs to output/xmas/, log to work/xmas/)"""
 import sys, os, json, subprocess, numpy as np, torch, torchvision, cv2, time
 torch.set_num_threads(4)
-os.makedirs("output/xmas", exist_ok=True); os.makedirs("work/xmas", exist_ok=True); os.makedirs("source/xmas", exist_ok=True)
+OUT = os.environ.get("OUT", "output/xmas"); WORK = os.environ.get("WORK", "work/xmas")
+os.makedirs(OUT, exist_ok=True); os.makedirs(WORK, exist_ok=True); os.makedirs("source/xmas", exist_ok=True)
 m = torchvision.models.detection.fasterrcnn_mobilenet_v3_large_fpn(weights="DEFAULT").eval()
 W, H = 360, 640
 GAP, MIN, MAXLEN, PAD = 1.5, 2.0, 15.0, 0.2
@@ -51,9 +52,9 @@ for arg in sys.argv[1:]:
         if t_b - t_a < MIN: continue
         n = int(np.ceil((t_b - t_a) / MAXLEN)); L = (t_b - t_a) / n
         for j in range(n): clips.append((round(t_a + j * L, 2), round(t_a + (j + 1) * L, 2)))
-    json.dump({"samples": samples, "clips": clips, "dur": dur}, open(f"work/xmas/{name}.json", "w"))
+    json.dump({"samples": samples, "clips": clips, "dur": dur}, open(f"{WORK}/{name}.json", "w"))
     for k, (a, b) in enumerate(clips, 1):
-        fn = f"output/xmas/{name}_{k:02d}_{int(a//60)}m{int(a%60):02d}s-{int(b//60)}m{int(b%60):02d}s.mp4"
+        fn = f"{OUT}/{name}_{k:02d}_{int(a//60)}m{int(a%60):02d}s-{int(b//60)}m{int(b%60):02d}s.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a), "-to", str(b), "-i", src, "-map", "0:v:0", "-map", "0:a:0?",
                         "-vf", "scale='if(gt(ih,iw),1080,1920)':'if(gt(ih,iw),1920,1080)':flags=lanczos,fps=30,format=yuv420p",
                         "-c:v", "libx264", "-crf", "19", "-preset", "fast", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", fn], check=True)
