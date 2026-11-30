@@ -6,7 +6,7 @@ const f = (s) => Math.round(s * SOON2_FPS);
 const XF = 5; // cross-dissolve length, frames
 
 // Christmas teaser v2: the user's own picks, decor and family alternating.
-// Clips pre-graded and trimmed (0.5 s lead-in) by ffmpeg (warm muted look + highlight glow + fine grain);
+// Clips pre-graded (natural, like the reference: mild contrast, muted, light beige warmth, crisp) and trimmed by ffmpeg;
 // here: soft dissolves, slow push-in, drifting golden bokeh, small text.
 export const soon2Default = {
   text: 'coming soon…',
@@ -84,7 +84,7 @@ export const Soon2 = ({text, music, clips}) => {
         const a = at, len = f(c.dur);
         at += len - XF;
         return <Sequence key={i} from={a} durationInFrames={len}>
-          <Shot src={`soon2t/${c.file || c.id}.mp4`} from={c.at !== undefined || c.file ? c.from : Math.min(c.from, 0.5)} len={len} first={i === 0} zoom={c.zoom} origin={c.origin} />
+          <Shot src={`soon2n/${c.file || c.id}.mp4`} from={c.at !== undefined || c.file ? c.from : Math.min(c.from, 0.5)} len={len} first={i === 0} zoom={c.zoom} origin={c.origin} />
         </Sequence>;
       })}
       <Bokeh />
