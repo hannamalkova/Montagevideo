@@ -23,7 +23,7 @@ export const soon2Default = {
     {id: 277, from: 5.6, dur: 1.2},   // little one runs past
     {id: 522, from: 1.0, dur: 0.85},  // striped pillow
     {id: 586, from: 2.0, dur: 1.2, zoom: 1.4, origin: '55% 45%'},   // on dad's shoulders, closer
-    {id: 533, from: 3.5, dur: 1.0},   // tablet by the tree
+    {id: 533, file: '533s', from: 0.2, dur: 1.7},   // gift guide on the tablet, 2x slow-mo
     {id: 576, from: 9.0, dur: 1.2},   // pillow fight
     {id: 355, from: 5.0, dur: 1.3},   // running through the sunlit garlands
     {id: 530, from: 0.2, dur: 0.85},  // bell
