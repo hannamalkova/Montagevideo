@@ -4,6 +4,7 @@ import {
   registerRoot, Composition, AbsoluteFill, OffthreadVideo, Sequence, Audio,
   staticFile, useVideoConfig,
 } from 'remotion';
+import {Soon, soonDefault, soonDuration, SOON_FPS} from './soon';
 import {Self, selfDefault, selfDuration, SELF_FPS} from './self';
 import {Love2, love2Default, love2Duration, LOVE2_FPS} from './love2';
 import {Love, loveDefault, loveDuration, LOVE_FPS} from './love';
@@ -159,6 +160,15 @@ const Root = () => (
     height={1920}
     durationInFrames={selfDuration(selfDefault)}
     defaultProps={selfDefault}
+  />
+  <Composition
+    id="Soon"
+    component={Soon}
+    fps={SOON_FPS}
+    width={1080}
+    height={1920}
+    durationInFrames={soonDuration(soonDefault)}
+    defaultProps={soonDefault}
   />
   </>
 );
