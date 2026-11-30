@@ -1,5 +1,8 @@
-"""Cut + softly grade the 'Вечір' segments for remotion/src/vechir.jsx.
-Soft magic look: low contrast, lifted shadows, warm highlights, halation glow (RGB blend)."""
+"""Cut the 'Вечір' segments for remotion/src/vechir.jsx straight from the 4K iPhone originals.
+No colour grade or filters (user: keep the blog's natural colours); only a high-quality
+lanczos downscale to 1080x1920 and a high-bitrate encode. Originals are downloaded one at a
+time from Drive and deleted after cutting."""
+import os
 import json, subprocess
 from concurrent.futures import ThreadPoolExecutor
 TAIL = 0.4  # extra seconds for the cross-dissolve
@@ -21,19 +24,22 @@ SEGS = [  # source, start, length (output seconds), speed-up
     ('IMG_7620', 30.6, 2.8, 1),    # arranging them under the windows
     ('IMG_7620', 35.8, 4.0, 1),    # happy dance
 ]
-G = ("eq=contrast=0.96:brightness=0.04:gamma=1.1:saturation=0.9,"
-     "colorbalance=rs=0.02:bs=-0.01:rm=0.015:bm=-0.025:rh=0.03:bh=-0.03,format=gbrp,split[a][b];"
-     "[b]curves=all='0/0 0.55/0 1/0.85',gblur=sigma=40[g];[a][g]blend=all_mode=screen:all_opacity=0.32,"
-     "vignette=PI/8,format=yuv420p")
-def job(i_seg):
-    i, (n, ss, t, sp) = i_seg
+G = "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,format=yuv420p"
+IDS = dict(l.split() for f in ('work/vechir/ids.txt', 'work/vechir/ids2.txt') for l in open(f) if l.strip())
+def job(i, n, ss, t, sp, src):
     tt = t + TAIL
-    pre = f'setpts=PTS/{sp},fps=30,' if sp != 1 else ''
-    src_t = tt * sp if sp != 1 else tt
-    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', str(ss), '-t', str(src_t), '-i', f'source/vechir/{n}.mp4',
-                    '-filter_complex', f'[0:v]{pre}{G}', '-an', '-r', '30', '-c:v', 'libx264', '-crf', '17', '-preset', 'fast',
+    pre = f'setpts=PTS/{sp},' if sp != 1 else ''
+    src_t = tt * sp
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', str(ss), '-t', str(src_t), '-i', src,
+                    '-vf', f'{pre}fps=30,{G}', '-an', '-r', '30', '-c:v', 'libx264', '-crf', '12', '-preset', 'slow',
                     f'remotion/public/vechir/{i:02d}.mp4'], check=True)
-with ThreadPoolExecutor(6) as ex:
-    list(ex.map(job, enumerate(SEGS)))
+for n in dict.fromkeys(s[0] for s in SEGS):
+    src = f'source/vechir/{n}.MOV'
+    subprocess.run(['curl', '-sSL', '--retry', '3', '-o', src,
+                    f'https://drive.usercontent.google.com/download?id={IDS[n]}&export=download&confirm=t'], check=True)
+    with ThreadPoolExecutor(4) as ex:
+        list(ex.map(lambda a: job(*a, src), [(i, *s) for i, s in enumerate(SEGS) if s[0] == n]))
+    os.remove(src)
+    print(n, 'done', flush=True)
 json.dump([{'src': f'vechir/{i:02d}.mp4', 'dur': s[2]} for i, s in enumerate(SEGS)], open('remotion/src/vechir_clips.json', 'w'), indent=1)
 print(len(SEGS), 'segments')
