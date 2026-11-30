@@ -4,6 +4,7 @@ import {
   registerRoot, Composition, AbsoluteFill, OffthreadVideo, Sequence, Audio,
   staticFile, useVideoConfig,
 } from 'remotion';
+import {Vechir, vechirDefault, vechirDuration, VECHIR_FPS} from './vechir';
 import {Soon2, soon2Default, soon2Duration, SOON2_FPS} from './soon2';
 import {Soon, soonDefault, soonDuration, SOON_FPS} from './soon';
 import {Self, selfDefault, selfDuration, SELF_FPS} from './self';
@@ -179,6 +180,15 @@ const Root = () => (
     height={1920}
     durationInFrames={soon2Duration(soon2Default)}
     defaultProps={soon2Default}
+  />
+  <Composition
+    id="Vechir"
+    component={Vechir}
+    fps={VECHIR_FPS}
+    width={1080}
+    height={1920}
+    durationInFrames={vechirDuration(vechirDefault)}
+    defaultProps={vechirDefault}
   />
   </>
 );
