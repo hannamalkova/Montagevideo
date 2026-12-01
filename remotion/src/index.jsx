@@ -4,6 +4,7 @@ import {
   registerRoot, Composition, AbsoluteFill, OffthreadVideo, Sequence, Audio,
   staticFile, useVideoConfig,
 } from 'remotion';
+import {K6, k6Default, k6Duration, K6_FPS} from './k6';
 import {Elf, elfDefault, elfDuration, ELF_FPS} from './elf';
 import {Vechir, vechirDefault, vechirDuration, VECHIR_FPS} from './vechir';
 import {Soon2, soon2Default, soon2Duration, SOON2_FPS} from './soon2';
@@ -199,6 +200,15 @@ const Root = () => (
     height={1920}
     durationInFrames={elfDuration()}
     defaultProps={elfDefault}
+  />
+  <Composition
+    id="K6"
+    component={K6}
+    fps={K6_FPS}
+    width={1080}
+    height={1920}
+    durationInFrames={k6Duration(k6Default)}
+    defaultProps={k6Default}
   />
   </>
 );
