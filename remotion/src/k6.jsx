@@ -22,7 +22,7 @@ export const K6 = ({line1, line2, until, showTitle = true, holdTitle = false}) =
   return (
     <AbsoluteFill style={{backgroundColor: 'black'}}>
       <OffthreadVideo src={staticFile('k6/base.mp4')} />
-      <div style={{position: 'absolute', top: 1150, left: 80, right: 40, textAlign: 'left', color: 'white', textShadow: shadow, opacity: showTitle ? out : 0}}>
+      <div style={{position: 'absolute', top: 840, left: 40, right: 40, textAlign: 'center', color: 'white', textShadow: shadow, opacity: showTitle ? out : 0}}>
         <div style={{fontFamily: 'Montserrat', fontWeight: 800, fontSize: 84, lineHeight: '82px', letterSpacing: '-0.025em', opacity: inA,
           transform: `translateY(${(1 - inA) * 24}px)`}}>{line1}</div>
         <div style={{fontFamily: 'Montserrat', fontWeight: 800, fontSize: 84, lineHeight: '82px', letterSpacing: '-0.025em', marginTop: 0, opacity: inB,
