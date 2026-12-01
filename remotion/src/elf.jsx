@@ -14,7 +14,7 @@ const f = (s) => Math.round(s * ELF_FPS);
 // and small centred subtitles. Fonts: blog Montserrat.
 export const elfDefault = {
   title: '*(перший Christmas vlog)',
-  lines: ['як до нас завітали ельфи', 'і які завдання', 'лишили'],
+  lines: ['як до нас завітали ельфи', 'і які завдання лишили'],
   titleUntil: 5.0,
   subs: data.subs,
 };
@@ -38,9 +38,8 @@ const Title = ({title, lines, until}) => {
       <div style={{position: 'absolute', top: 1060, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
         <div style={{fontFamily: 'Montserrat', fontWeight: 700, fontSize: 64, letterSpacing: '-0.02em', marginBottom: 14}}>{title}</div>
         <div>
-          {line(lines[0], 0, 40)}
-          {line(lines[1], 1, 150)}
-          {line(lines[2], 2, 330)}
+          {line(lines[0], 0, 0)}
+          {line(lines[1], 1, 70)}
         </div>
       </div>
       {/* user's stickers: crochet tree and glossy gift (backgrounds keyed out) */}
