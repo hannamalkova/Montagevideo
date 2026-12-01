@@ -16,7 +16,7 @@ export const elfDefault = {
   title: '*(перший Christmas vlog)',
   lines: ['як до нас завітали ельфи', 'і які завдання лишили'],
   titleUntil: 5.0,
-  subs: data.subs,
+  subs: data.words, // one word at a time, like the blog's captions
 };
 export const elfDuration = () => f(data.duration);
 
@@ -60,9 +60,10 @@ export const Elf = ({title, lines, titleUntil, subs}) => {
       <OffthreadVideo src={staticFile('elf/base.mp4')} />
       <Title title={title} lines={lines} until={titleUntil} />
       {cur && (
-        <div style={{position: 'absolute', left: 120, right: 120, top: 1470, textAlign: 'center', color: 'white',
-          fontFamily: 'Montserrat', fontWeight: 500, fontSize: 36, lineHeight: '46px', textShadow: shadow}}>
-          {cur.text}
+        <div style={{position: 'absolute', left: 60, right: 60, top: 1400, textAlign: 'center', color: 'white',
+          fontFamily: 'Montserrat', fontWeight: 700, fontSize: 64, lineHeight: '72px', letterSpacing: '-0.01em',
+          textShadow: '0 2px 6px rgba(0,0,0,0.45), 0 0 18px rgba(0,0,0,0.25)'}}>
+          {cur.text.toLowerCase().replace(/[.,!?…«»]/g, '')}
         </div>
       )}
     </AbsoluteFill>

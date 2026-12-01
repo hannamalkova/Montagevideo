@@ -30,7 +30,22 @@ SEGS = [
     ('IMG_7656', 71.5, 74.5, [(0.2, 1.0, 'Смачно?'), (1.0, 2.5, 'Клас!')]),
 ]
 V = 'scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,fps=30,format=yuv420p'
-parts, subs, at = [], [], 0.0
+TR = json.load(open('work/elf/transcript.json'))
+
+def word_times(n, a, t0, t1, text):
+    """One entry per word. Whisper word starts are used when the word count matches the
+    (hand-corrected) text; otherwise the interval is split in proportion to word length."""
+    ws = text.split()
+    wh = [(w[1] - a, w[2] - a) for seg in TR.get(n, []) for w in seg['words'] if t0 - 0.15 <= w[1] - a < t1]
+    if len(wh) == len(ws):
+        starts = [max(t0, x[0]) for x in wh]
+    else:
+        L = [len(w) + 2 for w in ws]
+        starts = [t0 + (t1 - t0) * sum(L[:i]) / sum(L) for i in range(len(ws))]
+    ends = starts[1:] + [t1]
+    return [(st, en, w) for st, en, w in zip(starts, ends, ws)]
+
+parts, subs, words, at = [], [], [], 0.0
 for i, (n, a, b, ss) in enumerate(SEGS):
     d = round(b - a, 3)
     p = f'work/elf/seg/{i:02d}.mp4'
@@ -40,10 +55,12 @@ for i, (n, a, b, ss) in enumerate(SEGS):
     real = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p],
                                 capture_output=True, text=True).stdout)
     subs += [{'from': round(at + t0, 3), 'to': round(at + min(t1, d), 3), 'text': t} for t0, t1, t in ss]
+    for t0, t1, t in ss:
+        words += [{'from': round(at + x0, 3), 'to': round(at + min(x1, d), 3), 'text': w} for x0, x1, w in word_times(n, a, t0, min(t1, d), t)]
     at += real
     parts.append(p)
 open('work/elf/seg/list.txt', 'w').write(''.join(f"file '{p.split('/')[-1]}'\n" for p in parts))
 subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', 'work/elf/seg/list.txt',
                 '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', 'remotion/public/elf/base.mp4'], check=True)
-json.dump({'duration': round(at, 3), 'subs': subs}, open('remotion/src/elf_subs.json', 'w'), ensure_ascii=False, indent=1)
-print('total', round(at, 2), 's,', len(subs), 'subtitles')
+json.dump({'duration': round(at, 3), 'subs': subs, 'words': words}, open('remotion/src/elf_subs.json', 'w'), ensure_ascii=False, indent=1)
+print('total', round(at, 2), 's,', len(subs), 'subtitles,', len(words), 'words')
