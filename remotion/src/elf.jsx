@@ -16,7 +16,8 @@ export const elfDefault = {
   title: '*(перший Christmas vlog)',
   lines: ['як до нас завітали ельфи', 'і які завдання лишили'],
   titleUntil: 5.0,
-  subs: data.words, // one word at a time, like the blog's captions
+  // one word at a time, like the blog's captions; none over her intro (user: start at 'Подивимося…')
+  subs: data.words.slice(data.words.findIndex((w) => w.text.startsWith('Подивимося'))),
 };
 export const elfDuration = () => f(data.duration);
 
