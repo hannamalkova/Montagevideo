@@ -10,7 +10,7 @@ const f = (s) => Math.round(s * K6_FPS);
 
 // Fast moments from a 2-hour Christmas shoot (base cut: tools/k6_edit.py, original colours, silent).
 // Blog type: Montserrat SemiBold hook, Light aside, numbers in Bold.
-export const k6Default = {line1: 'моменти, які', line2: ['хочеться поставити', 'на паузу'], until: 36, holdTitle: true, duration: 35.033333, showTitle: true};
+export const k6Default = {line1: 'моменти, які хочеться', line2: ['поставити на паузу'], until: 36, holdTitle: true, duration: 35.033333, showTitle: true};
 export const k6Duration = (p) => f(p.duration);
 
 const shadow = '0 2px 4px rgba(0,0,0,0.55), 0 3px 14px rgba(0,0,0,0.45), 0 0 30px rgba(0,0,0,0.3)';
