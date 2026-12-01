@@ -1,6 +1,7 @@
-import '@fontsource/montserrat/300-italic.css';
 import '@fontsource/montserrat/500.css';
-import {AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame, interpolate} from 'remotion';
+import '@fontsource/montserrat/500-italic.css';
+import '@fontsource/montserrat/700.css';
+import {AbsoluteFill, OffthreadVideo, Img, staticFile, useCurrentFrame, interpolate} from 'remotion';
 import data from './elf_subs.json';
 
 export const ELF_FPS = 30;
@@ -8,7 +9,8 @@ const f = (s) => Math.round(s * ELF_FPS);
 
 // 'Ельфи' vlog (1 December): the elves' letter and advent calendars for the boys.
 // Base cut with live sound and original colours from tools/elf_edit.py; here only the
-// title card (reference layout: "*(… vlog)" + italic lines with /01 tags + stickers)
+// title card (reference layout: "*(… vlog)" + italic lines with /01 tags + the user's stickers),
+// placed low so it does not cover the face, in the blog's heavier weights
 // and small centred subtitles. Fonts: blog Montserrat.
 export const elfDefault = {
   title: '*(перший Christmas vlog)',
@@ -25,7 +27,7 @@ const Title = ({title, lines, until}) => {
   const op = interpolate(fr, [0, 6, f(until) - 8, f(until)], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const tag = {fontFamily: 'Montserrat', fontWeight: 500, fontSize: 18, verticalAlign: 'top', marginLeft: 6, opacity: 0.85};
   const line = (text, i, indent) => (
-    <div key={i} style={{paddingLeft: indent, fontFamily: 'Montserrat', fontStyle: 'italic', fontWeight: 300, fontSize: 60, lineHeight: '68px'}}>
+    <div key={i} style={{paddingLeft: indent, fontFamily: 'Montserrat', fontStyle: 'italic', fontWeight: 500, fontSize: 60, lineHeight: '68px'}}>
       {i === 1 && <span style={{...tag, marginLeft: 0, marginRight: 6}}>/02</span>}
       {text}
       {i !== 1 && <span style={tag}>/0{i + 1}</span>}
@@ -33,18 +35,19 @@ const Title = ({title, lines, until}) => {
   );
   return (
     <AbsoluteFill style={{opacity: op, color: 'white', textShadow: shadow}}>
-      <div style={{position: 'absolute', top: 820, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-        <div style={{fontFamily: 'Montserrat', fontWeight: 500, fontSize: 64, letterSpacing: '-0.02em', marginBottom: 14}}>{title}</div>
+      <div style={{position: 'absolute', top: 1060, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+        <div style={{fontFamily: 'Montserrat', fontWeight: 700, fontSize: 64, letterSpacing: '-0.02em', marginBottom: 14}}>{title}</div>
         <div>
           {line(lines[0], 0, 40)}
           {line(lines[1], 1, 150)}
           {line(lines[2], 2, 330)}
         </div>
       </div>
-      <div style={{position: 'absolute', top: 640, right: 90, fontSize: 150, fontFamily: '"Noto Color Emoji"',
-        transform: `rotate(${6 + Math.sin(fr / 10) * 3}deg)`, filter: 'drop-shadow(0 6px 12px rgba(0,0,0,0.35))'}}>🎄</div>
-      <div style={{position: 'absolute', top: 1110, left: 110, fontSize: 104, fontFamily: '"Noto Color Emoji"',
-        transform: `rotate(${-10 + Math.sin(fr / 12 + 1) * 4}deg)`, filter: 'drop-shadow(0 6px 12px rgba(0,0,0,0.35))'}}>🧝</div>
+      {/* user's stickers: crochet tree and glossy gift (backgrounds keyed out) */}
+      <Img src={staticFile('elf/tree.png')} style={{position: 'absolute', top: 840, right: 50, width: 150,
+        transform: `rotate(${8 + Math.sin(fr / 10) * 3}deg)`, filter: 'drop-shadow(0 6px 12px rgba(0,0,0,0.35))'}} />
+      <Img src={staticFile('elf/gift.png')} style={{position: 'absolute', top: 1290, left: 60, width: 140,
+        transform: `rotate(${-10 + Math.sin(fr / 12 + 1) * 4}deg)`, filter: 'drop-shadow(0 6px 12px rgba(0,0,0,0.35))'}} />
     </AbsoluteFill>
   );
 };
@@ -58,7 +61,7 @@ export const Elf = ({title, lines, titleUntil, subs}) => {
       <OffthreadVideo src={staticFile('elf/base.mp4')} />
       <Title title={title} lines={lines} until={titleUntil} />
       {cur && (
-        <div style={{position: 'absolute', left: 120, right: 120, top: 1400, textAlign: 'center', color: 'white',
+        <div style={{position: 'absolute', left: 120, right: 120, top: 1470, textAlign: 'center', color: 'white',
           fontFamily: 'Montserrat', fontWeight: 500, fontSize: 36, lineHeight: '46px', textShadow: shadow}}>
           {cur.text}
         </div>
