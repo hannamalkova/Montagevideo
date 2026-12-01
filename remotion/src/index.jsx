@@ -4,6 +4,7 @@ import {
   registerRoot, Composition, AbsoluteFill, OffthreadVideo, Sequence, Audio,
   staticFile, useVideoConfig,
 } from 'remotion';
+import {Elf, elfDefault, elfDuration, ELF_FPS} from './elf';
 import {Vechir, vechirDefault, vechirDuration, VECHIR_FPS} from './vechir';
 import {Soon2, soon2Default, soon2Duration, SOON2_FPS} from './soon2';
 import {Soon, soonDefault, soonDuration, SOON_FPS} from './soon';
@@ -189,6 +190,15 @@ const Root = () => (
     height={1920}
     durationInFrames={vechirDuration(vechirDefault)}
     defaultProps={vechirDefault}
+  />
+  <Composition
+    id="Elf"
+    component={Elf}
+    fps={ELF_FPS}
+    width={1080}
+    height={1920}
+    durationInFrames={elfDuration()}
+    defaultProps={elfDefault}
   />
   </>
 );

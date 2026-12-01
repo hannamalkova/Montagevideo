@@ -1,0 +1,68 @@
+import '@fontsource/montserrat/300-italic.css';
+import '@fontsource/montserrat/500.css';
+import {AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame, interpolate} from 'remotion';
+import data from './elf_subs.json';
+
+export const ELF_FPS = 30;
+const f = (s) => Math.round(s * ELF_FPS);
+
+// 'Ельфи' vlog (1 December): the elves' letter and advent calendars for the boys.
+// Base cut with live sound and original colours from tools/elf_edit.py; here only the
+// title card (reference layout: "*(… vlog)" + italic lines with /01 tags + stickers)
+// and small centred subtitles. Fonts: blog Montserrat.
+export const elfDefault = {
+  title: '*(december vlog)',
+  lines: ['ельфи прийшли', 'з листом від Санти', 'до наших синів'],
+  titleUntil: 3.6,
+  subs: data.subs,
+};
+export const elfDuration = () => f(data.duration);
+
+const shadow = '0 1px 3px rgba(0,0,0,0.6), 0 0 14px rgba(0,0,0,0.35)';
+
+const Title = ({title, lines, until}) => {
+  const fr = useCurrentFrame();
+  const op = interpolate(fr, [0, 6, f(until) - 8, f(until)], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const tag = {fontFamily: 'Montserrat', fontWeight: 500, fontSize: 18, verticalAlign: 'top', marginLeft: 6, opacity: 0.85};
+  const line = (text, i, indent) => (
+    <div key={i} style={{paddingLeft: indent, fontFamily: 'Montserrat', fontStyle: 'italic', fontWeight: 300, fontSize: 64, lineHeight: '70px'}}>
+      {i === 1 && <span style={{...tag, marginLeft: 0, marginRight: 6}}>/02</span>}
+      {text}
+      {i !== 1 && <span style={tag}>/0{i + 1}</span>}
+    </div>
+  );
+  return (
+    <AbsoluteFill style={{opacity: op, color: 'white', textShadow: shadow}}>
+      <div style={{position: 'absolute', top: 820, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+        <div style={{fontFamily: 'Montserrat', fontWeight: 500, fontSize: 76, letterSpacing: '-0.02em', marginBottom: 14}}>{title}</div>
+        <div>
+          {line(lines[0], 0, 170)}
+          {line(lines[1], 1, 40)}
+          {line(lines[2], 2, 120)}
+        </div>
+      </div>
+      <div style={{position: 'absolute', top: 640, right: 90, fontSize: 150, fontFamily: '"Noto Color Emoji"',
+        transform: `rotate(${6 + Math.sin(fr / 10) * 3}deg)`, filter: 'drop-shadow(0 6px 12px rgba(0,0,0,0.35))'}}>🎄</div>
+      <div style={{position: 'absolute', top: 1110, left: 110, fontSize: 104, fontFamily: '"Noto Color Emoji"',
+        transform: `rotate(${-10 + Math.sin(fr / 12 + 1) * 4}deg)`, filter: 'drop-shadow(0 6px 12px rgba(0,0,0,0.35))'}}>🧝</div>
+    </AbsoluteFill>
+  );
+};
+
+export const Elf = ({title, lines, titleUntil, subs}) => {
+  const fr = useCurrentFrame();
+  const t = fr / ELF_FPS;
+  const cur = subs.find((s) => t >= s.from && t < s.to);
+  return (
+    <AbsoluteFill style={{backgroundColor: 'black'}}>
+      <OffthreadVideo src={staticFile('elf/base.mp4')} />
+      <Title title={title} lines={lines} until={titleUntil} />
+      {cur && (
+        <div style={{position: 'absolute', left: 120, right: 120, top: 1400, textAlign: 'center', color: 'white',
+          fontFamily: 'Montserrat', fontWeight: 500, fontSize: 36, lineHeight: '46px', textShadow: shadow}}>
+          {cur.text}
+        </div>
+      )}
+    </AbsoluteFill>
+  );
+};
