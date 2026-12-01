@@ -4,13 +4,13 @@ detector in that window (9:16, with margin), so nobody gets cut; windows for the
 'без фотографа' clips were chosen where the photographer is out of frame."""
 import subprocess, numpy as np, torch, torchvision, cv2
 from torchvision.models.detection import fasterrcnn_mobilenet_v3_large_fpn
-SHOTS = [  # (clip, start, dur, zoom?)  zoom: None | 'auto' | (k, ax, ay)
+SHOTS = [  # (clip, start, dur, zoom?)  zoom: None | 'auto' | 'red' | (k, crop_x, crop_y, crop_w, crop_h)
     ('01', 0.5, 2.0, None), ('02', 0.5, 1.3, None), ('03', 5.0, 1.3, 'auto'), ('04', 4.0, 1.3, 'auto'),
     ('05', 1.0, 1.3, 'auto'), ('06', 3.0, 1.3, None), ('07', 2.0, 1.3, 'auto'), ('08', 5.0, 1.3, 'auto'),
     ('09', 4.0, 1.3, 'auto'), ('10', 1.0, 1.3, None), ('11', 5.0, 1.3, 'red'), ('12', 0.5, 1.3, None),
     ('13', 4.0, 1.3, None), ('14', 3.0, 1.3, None), ('15', 7.0, 1.3, 'auto'), ('16', 1.0, 1.3, 'auto'),
-    ('17', 8.5, 1.3, 'auto'), ('18', 7.0, 1.3, None), ('19', 5.0, 1.3, None), ('20', 2.0, 1.3, 'auto'),
-    ('21', 5.0, 1.3, None), ('22', 9.0, 1.6, 'auto'),
+    ('17', 8.8, 1.5, (1.6, 202, 500, 675, 1200)), ('18', 7.0, 1.3, None), ('19', 5.0, 1.3, None), ('20', 2.0, 1.3, 'auto'),
+    ('21', 5.0, 1.3, None), ('22', 2.5, 1.8, 'auto'),
 ]
 W, H = 1080, 1920
 torch.set_grad_enabled(False)
