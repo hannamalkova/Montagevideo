@@ -24,9 +24,9 @@ export const K6 = ({line1, line2, until, showTitle = true, holdTitle = false, an
     <AbsoluteFill style={{backgroundColor: 'black'}}>
       <OffthreadVideo src={staticFile('k6/base.mp4')} />
       <div style={{position: 'absolute', top: 1000, left: 40, right: 40, textAlign: 'center', color: 'white', textShadow: shadow, opacity: showTitle ? out : 0}}>
-        <div style={{fontFamily: 'Montserrat', fontWeight: 400, fontSize: 84, lineHeight: '90px', letterSpacing: '-0.01em', opacity: inA,
+        <div style={{fontFamily: 'Montserrat', fontWeight: 400, fontSize: 62, lineHeight: '70px', letterSpacing: '-0.01em', opacity: inA,
           transform: `translateY(${(1 - inA) * 24}px)`}}>{line1}</div>
-        <div style={{fontFamily: 'Montserrat', fontWeight: 400, fontSize: 84, lineHeight: '90px', letterSpacing: '-0.01em', marginTop: 0, opacity: inB,
+        <div style={{fontFamily: 'Montserrat', fontWeight: 400, fontSize: 62, lineHeight: '70px', letterSpacing: '-0.01em', marginTop: 0, opacity: inB,
           transform: `translateY(${(1 - inB) * 24}px)`}}>
           {line2.map((t, i) => <div key={i}>{t}</div>)}
         </div>
