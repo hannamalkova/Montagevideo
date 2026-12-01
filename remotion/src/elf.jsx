@@ -11,9 +11,9 @@ const f = (s) => Math.round(s * ELF_FPS);
 // title card (reference layout: "*(… vlog)" + italic lines with /01 tags + stickers)
 // and small centred subtitles. Fonts: blog Montserrat.
 export const elfDefault = {
-  title: '*(december vlog)',
-  lines: ['ельфи прийшли', 'з листом від Санти', 'до наших синів'],
-  titleUntil: 3.6,
+  title: '*(перший Christmas vlog)',
+  lines: ['як до нас завітали ельфи', 'і які завдання', 'лишили'],
+  titleUntil: 5.0,
   subs: data.subs,
 };
 export const elfDuration = () => f(data.duration);
@@ -25,7 +25,7 @@ const Title = ({title, lines, until}) => {
   const op = interpolate(fr, [0, 6, f(until) - 8, f(until)], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const tag = {fontFamily: 'Montserrat', fontWeight: 500, fontSize: 18, verticalAlign: 'top', marginLeft: 6, opacity: 0.85};
   const line = (text, i, indent) => (
-    <div key={i} style={{paddingLeft: indent, fontFamily: 'Montserrat', fontStyle: 'italic', fontWeight: 300, fontSize: 64, lineHeight: '70px'}}>
+    <div key={i} style={{paddingLeft: indent, fontFamily: 'Montserrat', fontStyle: 'italic', fontWeight: 300, fontSize: 60, lineHeight: '68px'}}>
       {i === 1 && <span style={{...tag, marginLeft: 0, marginRight: 6}}>/02</span>}
       {text}
       {i !== 1 && <span style={tag}>/0{i + 1}</span>}
@@ -34,11 +34,11 @@ const Title = ({title, lines, until}) => {
   return (
     <AbsoluteFill style={{opacity: op, color: 'white', textShadow: shadow}}>
       <div style={{position: 'absolute', top: 820, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-        <div style={{fontFamily: 'Montserrat', fontWeight: 500, fontSize: 76, letterSpacing: '-0.02em', marginBottom: 14}}>{title}</div>
+        <div style={{fontFamily: 'Montserrat', fontWeight: 500, fontSize: 64, letterSpacing: '-0.02em', marginBottom: 14}}>{title}</div>
         <div>
-          {line(lines[0], 0, 170)}
-          {line(lines[1], 1, 40)}
-          {line(lines[2], 2, 120)}
+          {line(lines[0], 0, 40)}
+          {line(lines[1], 1, 150)}
+          {line(lines[2], 2, 330)}
         </div>
       </div>
       <div style={{position: 'absolute', top: 640, right: 90, fontSize: 150, fontFamily: '"Noto Color Emoji"',
