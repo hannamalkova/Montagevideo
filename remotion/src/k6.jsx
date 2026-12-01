@@ -10,16 +10,16 @@ const f = (s) => Math.round(s * K6_FPS);
 
 // Fast moments from a 2-hour Christmas shoot (base cut: tools/k6_edit.py, original colours, silent).
 // Blog type: Montserrat SemiBold hook, Light aside, numbers in Bold.
-export const k6Default = {line1: 'моменти, які хочеться', line2: ['поставити на паузу'], until: 36, holdTitle: true, duration: 35.033333, showTitle: true};
+export const k6Default = {line1: 'моменти, які хочеться', line2: ['поставити на паузу'], until: 10, holdTitle: true, animate: false, duration: 35.033333, showTitle: true};
 export const k6Duration = (p) => f(p.duration);
 
 const shadow = '0 2px 4px rgba(0,0,0,0.55), 0 3px 14px rgba(0,0,0,0.45), 0 0 30px rgba(0,0,0,0.3)';
 
-export const K6 = ({line1, line2, until, showTitle = true, holdTitle = false}) => {
+export const K6 = ({line1, line2, until, showTitle = true, holdTitle = false, animate = true}) => {
   const fr = useCurrentFrame();
-  const inA = interpolate(fr, [0, 8], [0, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
-  const inB = interpolate(fr, [10, 18], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
-  const out = holdTitle ? 1 : interpolate(fr, [f(until) - 8, f(until)], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const inA = animate ? interpolate(fr, [0, 8], [0, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)}) : 1;
+  const inB = animate ? interpolate(fr, [10, 18], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)}) : 1;
+  const out = holdTitle ? (fr < f(until) ? 1 : 0) : interpolate(fr, [f(until) - 8, f(until)], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
     <AbsoluteFill style={{backgroundColor: 'black'}}>
       <OffthreadVideo src={staticFile('k6/base.mp4')} />
