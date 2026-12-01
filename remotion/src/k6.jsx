@@ -1,3 +1,4 @@
+import './fonts';
 import '@fontsource/montserrat/300.css';
 import '@fontsource/montserrat/400.css';
 import '@fontsource/montserrat/600.css';
@@ -9,7 +10,7 @@ export const K6_FPS = 30;
 const f = (s) => Math.round(s * K6_FPS);
 
 // Fast moments from a 2-hour Christmas shoot (base cut: tools/k6_edit.py, original colours, silent).
-// Blog type: Montserrat SemiBold hook, Light aside, numbers in Bold.
+// Blog type: Proxima Nova (see fonts.js).
 export const k6Default = {line1: 'моменти, які хочеться', line2: ['поставити на паузу'], until: 10, holdTitle: true, animate: false, duration: 35.033333, showTitle: true};
 export const k6Duration = (p) => f(p.duration);
 
@@ -24,9 +25,9 @@ export const K6 = ({line1, line2, until, showTitle = true, holdTitle = false, an
     <AbsoluteFill style={{backgroundColor: 'black'}}>
       <OffthreadVideo src={staticFile('k6/base.mp4')} />
       <div style={{position: 'absolute', top: 1000, left: 40, right: 40, textAlign: 'center', color: 'white', textShadow: shadow, opacity: showTitle ? out : 0}}>
-        <div style={{fontFamily: 'Montserrat', fontWeight: 400, fontSize: 54, lineHeight: '62px', letterSpacing: '-0.02em', opacity: inA,
+        <div style={{fontFamily: 'Proxima Nova', fontWeight: 400, fontSize: 56, lineHeight: '62px', letterSpacing: '-0.02em', opacity: inA,
           transform: `translateY(${(1 - inA) * 24}px)`}}>{line1}</div>
-        <div style={{fontFamily: 'Montserrat', fontWeight: 400, fontSize: 54, lineHeight: '62px', letterSpacing: '-0.02em', marginTop: 0, opacity: inB,
+        <div style={{fontFamily: 'Proxima Nova', fontWeight: 400, fontSize: 56, lineHeight: '62px', letterSpacing: '-0.02em', marginTop: 0, opacity: inB,
           transform: `translateY(${(1 - inB) * 24}px)`}}>
           {line2.map((t, i) => <div key={i}>{t}</div>)}
         </div>

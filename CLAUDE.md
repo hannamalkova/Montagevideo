@@ -1,13 +1,16 @@
 # Montagevideo: reels editing for @hanna_malkova
 
-## Blog fonts (always use for every video unless the user asks otherwise)
-Identified from the user's own reels ("хороша мама ≠ та, що кидає все (заради дітей)").
-- **Main text / hooks:** Montserrat SemiBold (600), white, lowercase as written, soft dark shadow
-  for readability (`0 2px 6px rgba(0,0,0,.45)`).
-- **Secondary text / asides:** Montserrat Light (300), e.g. "( заради дітей )" with spaced parentheses.
-- Accent words can be Montserrat Bold (700) or UPPERCASE with wide letter-spacing.
-- Load in Remotion with `@fontsource/montserrat/{300,600,700}.css`; Cyrillic subsets are included.
+## Blog fonts (always use for every reel unless the user asks otherwise)
+The user's fonts are the **Proxima Nova** family (she supplied the TTFs; they are licensed,
+so they live in `remotion/public/fonts/` and are NOT committed; if they are missing, ask her for them):
+`ProximaNovaT-Thin.ttf` (250), `ProximaNova-Regular.ttf` (400), `ProximaNova-Bold.ttf` (700),
+`ProximaNovaCond-Thin.ttf` (250), `ProximaNovaCond-Bold.ttf` (700). All cover Ukrainian Cyrillic.
+- Load them in Remotion with `import './fonts';` (remotion/src/fonts.js), then
+  `fontFamily: 'Proxima Nova'` or `'Proxima Nova Condensed'` with the weights above.
+- Captions: white, lowercase as written, soft dark shadow for readability.
+- She likes captions placed so they never cover faces; subtitles one word at a time, bold.
 - Do not replace with the reference video's font; references define layout/timing only.
+- (Older reels used Montserrat; do not use it for new work.)
 
 ## Workflow
 - Sources come from Google Drive folder **Video** (id `1iUxHWeaCQJ4O0a0C2VgbufIMNa5OzPv7`);
