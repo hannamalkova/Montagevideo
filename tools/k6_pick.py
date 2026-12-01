@@ -5,12 +5,15 @@ detector in that window (9:16, with margin), so nobody gets cut; windows for the
 import subprocess, numpy as np, torch, torchvision, cv2
 from torchvision.models.detection import fasterrcnn_mobilenet_v3_large_fpn
 SHOTS = [  # (clip, start, dur, zoom?)  zoom: None | 'auto' | 'red' | (k, crop_x, crop_y, crop_w, crop_h)
-    ('01', 0.5, 2.0, None), ('02', 0.5, 1.3, None), ('03', 5.0, 1.3, 'auto'), ('04', 4.0, 1.3, 'auto'),
-    ('05', 1.0, 1.3, 'auto'), ('06', 3.0, 1.3, None), ('07', 2.0, 1.3, 'auto'), ('08', 5.0, 1.3, 'auto'),
-    ('09', 4.0, 1.3, 'auto'), ('10', 1.0, 1.3, None), ('11', 5.0, 1.3, 'red'), ('12', 0.5, 1.3, None),
-    ('13', 4.0, 1.3, None), ('14', 3.0, 1.3, None), ('15', 7.0, 1.3, 'auto'), ('16', 1.0, 1.3, 'auto'),
-    ('17', 8.8, 1.5, (1.6, 202, 500, 675, 1200)), ('18', 7.0, 1.3, None), ('19', 5.0, 1.3, None), ('20', 2.0, 1.3, 'auto'),
-    ('21', 5.0, 1.3, None), ('22', 2.5, 1.8, 'auto'),
+    # v4: her 8 extra picks added (23-29, 04 re-zoomed) and the order mixed so the looks alternate
+    ('12', 0.5, 1.2, None), ('24', 4.0, 1.5, 'auto'), ('17', 8.8, 1.4, (1.6, 202, 500, 675, 1200)),
+    ('25', 5.0, 1.3, None), ('08', 5.0, 1.15, 'auto'), ('23', 1.0, 1.0, None), ('27', 4.5, 1.15, 'auto'),
+    ('01', 0.5, 1.3, None), ('26', 2.5, 1.2, 'auto'), ('09', 4.0, 1.15, 'auto'), ('20', 2.0, 1.15, 'auto'),
+    ('02', 0.5, 1.0, None), ('11', 5.0, 1.15, 'red'), ('03', 5.0, 1.15, 'auto'), ('15', 7.0, 1.15, 'auto'),
+    ('07', 2.0, 1.15, 'auto'), ('10', 1.0, 1.15, None), ('29', 6.0, 1.15, 'auto'), ('04', 1.0, 1.15, 'auto'),
+    ('13', 4.0, 1.15, None), ('06', 3.0, 1.15, None), ('28', 5.0, 1.15, 'auto'), ('16', 1.0, 1.15, 'auto'),
+    ('05', 1.0, 1.15, 'auto'), ('18', 7.0, 1.15, None), ('14', 3.0, 1.15, None), ('19', 5.0, 1.15, None),
+    ('21', 5.0, 1.15, None), ('22', 2.5, 1.8, 'auto'),
 ]
 W, H = 1080, 1920
 torch.set_grad_enabled(False)
