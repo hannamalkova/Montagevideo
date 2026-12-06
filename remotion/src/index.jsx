@@ -4,6 +4,7 @@ import {
   registerRoot, Composition, AbsoluteFill, OffthreadVideo, Sequence, Audio,
   staticFile, useVideoConfig,
 } from 'remotion';
+import {Gifts, giftsDefault, giftsDuration, GIFTS_FPS} from './gifts';
 import {K6, k6Default, k6Duration, K6_FPS} from './k6';
 import {Elf, elfDefault, elfDuration, ELF_FPS} from './elf';
 import {Vechir, vechirDefault, vechirDuration, VECHIR_FPS} from './vechir';
@@ -209,6 +210,15 @@ const Root = () => (
     height={1920}
     durationInFrames={k6Duration(k6Default)}
     defaultProps={k6Default}
+  />
+  <Composition
+    id="Gifts"
+    component={Gifts}
+    fps={GIFTS_FPS}
+    width={1080}
+    height={1920}
+    durationInFrames={giftsDuration(giftsDefault)}
+    defaultProps={giftsDefault}
   />
   </>
 );
