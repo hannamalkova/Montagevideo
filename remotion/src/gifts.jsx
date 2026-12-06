@@ -23,8 +23,8 @@ const Sticker = ({src, len, rot}) => {
   const s = interpolate(fr, [0, 6], [0.8, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.back(1.6))});
   const op = interpolate(fr, [0, 4, len - 5, len], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
-    <div style={{position: 'absolute', top: 1010, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: op}}>
-      <Img src={staticFile(src)} style={{width: 720, borderRadius: 30, transform: `scale(${s}) rotate(${rot}deg)`,
+    <div style={{position: 'absolute', top: 950, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: op}}>
+      <Img src={staticFile(src)} style={{width: 560, borderRadius: 24, transform: `scale(${s}) rotate(${rot}deg)`,
         transformOrigin: '50% 0%', boxShadow: '0 14px 40px rgba(0,0,0,0.35), 0 2px 8px rgba(0,0,0,0.25)'}} />
     </div>
   );
@@ -43,7 +43,7 @@ export const Gifts = ({words, stickers}) => {
         </Sequence>
       ))}
       {cur && (
-        <div style={{position: 'absolute', left: 60, right: 60, top: 900, textAlign: 'center', color: 'white',
+        <div style={{position: 'absolute', left: 60, right: 60, top: 1490, textAlign: 'center', color: 'white',
           fontFamily: 'Proxima Nova', fontWeight: 700, fontSize: 70, lineHeight: '78px',
           textShadow: '0 2px 6px rgba(0,0,0,0.5), 0 0 18px rgba(0,0,0,0.3)'}}>
           {cur.text.toLowerCase().replace(/[.,!?…«»]/g, '')}
