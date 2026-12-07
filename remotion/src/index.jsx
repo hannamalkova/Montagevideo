@@ -4,6 +4,7 @@ import {
   registerRoot, Composition, AbsoluteFill, OffthreadVideo, Sequence, Audio,
   staticFile, useVideoConfig,
 } from 'remotion';
+import {Bal, balDefault, balDuration, BAL_FPS} from './bal';
 import {Gifts, giftsDefault, giftsDuration, GIFTS_FPS, sub2Default} from './gifts';
 import {K6, k6Default, k6Duration, K6_FPS} from './k6';
 import {Elf, elfDefault, elfDuration, ELF_FPS} from './elf';
@@ -228,6 +229,15 @@ const Root = () => (
     height={1920}
     durationInFrames={giftsDuration(sub2Default)}
     defaultProps={sub2Default}
+  />
+  <Composition
+    id="Bal"
+    component={Bal}
+    fps={BAL_FPS}
+    width={1080}
+    height={1920}
+    durationInFrames={balDuration(balDefault)}
+    defaultProps={balDefault}
   />
   </>
 );
