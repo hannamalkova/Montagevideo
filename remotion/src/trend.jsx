@@ -1,7 +1,7 @@
 import './fonts';
 // reference look (user asked for the reference's fonts here): italic serif + upright serif, both with Cyrillic
-import '@fontsource/playfair-display/400-italic.css';
-import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/playfair-display/600-italic.css';
+import '@fontsource/cormorant-garamond/700.css';
 import {AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame} from 'remotion';
 
 export const TREND_FPS = 30;
@@ -20,8 +20,8 @@ export const Trend = ({line1, line2, until}) => {
       <OffthreadVideo src={staticFile('trend/base.mp4')} />
       {fr < Math.round(until * TREND_FPS) && (
         <div style={{position: 'absolute', top: 1080, left: 40, right: 40, textAlign: 'center', textShadow: shadow}}>
-          <div style={{fontFamily: 'Playfair Display', fontStyle: 'italic', fontWeight: 400, fontSize: 92, lineHeight: '100px', color: '#F4EE72'}}>{line1}</div>
-          <div style={{fontFamily: 'Cormorant Garamond', fontWeight: 500, fontSize: 118, lineHeight: '104px', color: '#DCEBF7'}}>{line2}</div>
+          <div style={{fontFamily: 'Playfair Display', fontStyle: 'italic', fontWeight: 600, fontSize: 92, lineHeight: '100px', color: '#F4EE72'}}>{line1}</div>
+          <div style={{fontFamily: 'Cormorant Garamond', fontWeight: 700, fontSize: 118, lineHeight: '104px', color: '#DCEBF7'}}>{line2}</div>
         </div>
       )}
     </AbsoluteFill>
