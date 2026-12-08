@@ -19,7 +19,7 @@ export const Trend = ({line1, line2, until}) => {
     <AbsoluteFill style={{backgroundColor: 'black'}}>
       <OffthreadVideo src={staticFile('trend/base.mp4')} />
       {fr < Math.round(until * TREND_FPS) && (
-        <div style={{position: 'absolute', top: 1000, left: 40, right: 40, textAlign: 'center', textShadow: shadow}}>
+        <div style={{position: 'absolute', top: 1000, left: 90, right: 40, textAlign: 'left', textShadow: shadow}}>
           <div style={{fontFamily: 'Playfair Display', fontStyle: 'italic', fontWeight: 600, fontSize: 92, lineHeight: '100px', color: '#F4EE72'}}>{[].concat(line1).map((l, i) => <div key={i}>{l}</div>)}</div>
           <div style={{fontFamily: 'Cormorant Garamond', fontWeight: 700, fontSize: 88, lineHeight: '96px', color: '#DCEBF7'}}>{line2}</div>
         </div>
