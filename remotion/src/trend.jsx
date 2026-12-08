@@ -5,7 +5,7 @@ export const TREND_FPS = 30;
 
 // 'трендовий різдвяний декор' — layout from the tinsel-decor reference (two-tone title mid-frame
 // over the first shots: warm yellow line + pale blue line), set in her Proxima Nova; static, no animation.
-export const trendDefault = {duration: 22.6, line1: 'трендовий різдвяний', line2: 'декор', until: 3.5};
+export const trendDefault = {duration: 20.3, line1: 'трендовий різдвяний', line2: 'декор', until: 3.5};
 export const trendDuration = (p) => Math.round(p.duration * TREND_FPS);
 
 const shadow = '0 2px 5px rgba(0,0,0,0.5), 0 0 18px rgba(0,0,0,0.35)';
