@@ -4,9 +4,12 @@ import subprocess
 SEGS = [  # (clip, start, dur)  v2: one pruning shot to open, no back-to-camera shots, just the kiss
     ('IMG_8198', 6.5, 1.3), ('IMG_8199', 5.5, 1.1),  # v3: empty pot shot (8200) removed
     ('IMG_8202', 44.0, 1.0),  # laying the tinsel, faces visible (was 20.0 — backs)
+    ('IMG_8210', 220.8, 1.2),  # v7: her laying the tinsel on the floor (user pick)
     ('IMG_8210', 20.0, 1.0), ('IMG_8204', 8.0, 1.2),
     ('IMG_8208', 5.0, 1.2),   # her holding the tinsel, facing camera (replaces 8205 back shot)
-    ('IMG_8208', 40.0, 1.2), ('IMG_8206', 60.0, 1.0),
+    ('IMG_8208', 40.0, 1.2),
+    ('IMG_8208', 26.0, 1.4),  # v7: smiling up at the hung tinsel (user pick)
+    ('IMG_8206', 60.0, 1.0),
     ('IMG_8207', 2.0, 1.0),   # facing camera (was 30.0 — back)
     ('IMG_8211', 1.0, 1.2), ('IMG_8212', 1.5, 1.0), ('IMG_8371', 1.0, 1.5), ('IMG_8373', 2.5, 1.5),
     ('IMG_8215', 2.0, 1.3),  # v3: close-up of her (8374) removed
