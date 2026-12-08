@@ -18,8 +18,10 @@
   },
   "homepage": "https://github.com/hannamalkova/Montagevideo#readme",
   "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.1",
     "@fontsource/inter": "^5.3.0",
     "@fontsource/montserrat": "^5.3.0",
+    "@fontsource/playfair-display": "^5.3.1",
     "@remotion/bundler": "^4.0.543",
     "@remotion/cli": "^4.0.543",
     "@remotion/renderer": "^4.0.543",
