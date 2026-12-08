@@ -4,6 +4,7 @@ import {
   registerRoot, Composition, AbsoluteFill, OffthreadVideo, Sequence, Audio,
   staticFile, useVideoConfig,
 } from 'remotion';
+import {Trend, trendDefault, trendDuration, TREND_FPS} from './trend';
 import {Bal, balDefault, balDuration, BAL_FPS} from './bal';
 import {Gifts, giftsDefault, giftsDuration, GIFTS_FPS, sub2Default} from './gifts';
 import {K6, k6Default, k6Duration, K6_FPS} from './k6';
@@ -238,6 +239,15 @@ const Root = () => (
     height={1920}
     durationInFrames={balDuration(balDefault)}
     defaultProps={balDefault}
+  />
+  <Composition
+    id="Trend"
+    component={Trend}
+    fps={TREND_FPS}
+    width={1080}
+    height={1920}
+    durationInFrames={trendDuration(trendDefault)}
+    defaultProps={trendDefault}
   />
   </>
 );
