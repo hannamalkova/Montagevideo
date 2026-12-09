@@ -10,8 +10,9 @@ const f = (s) => Math.round(s * REF9_FPS);
 const B1 = [3.667, 4.167, 4.7, 5.267, 5.667, 6.2, 6.6, 7.0, 7.4, 7.867, 8.333, 8.867, 9.4, 9.933, 10.467, 11.067];
 const OFF = 7.36;
 const BEATS = [...B1, ...B1.slice(1).map((b) => +(b + OFF).toFixed(3)), 18.85];
+// v3: landscape p24 removed; only the intro videos get the warm orange film look (photos untouched)
 const ORDER = ['p03', 'p02', 'p05', 'p10', 'p25', 'p15', 'p33', 'p28', 'p16', 'p34', 'p04', 'p06', 'p12', 'p17', 'p26',
-  'p23', 'p30', 'p22', 'p11', 'p13', 'p27', 'p14', 'p01', 'p07', 'p08', 'p09', 'p18', 'p19', 'p20', 'p21', 'p24',
+  'p23', 'p30', 'p22', 'p11', 'p13', 'p27', 'p14', 'p01', 'p07', 'p08', 'p09', 'p18', 'p19', 'p20', 'p21',
   'p29', 'p31', 'p32', 'p35'];
 
 const slots = () => {
