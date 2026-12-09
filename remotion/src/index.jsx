@@ -4,6 +4,7 @@ import {
   registerRoot, Composition, AbsoluteFill, OffthreadVideo, Sequence, Audio,
   staticFile, useVideoConfig,
 } from 'remotion';
+import {Ref9, ref9Default, ref9Duration, REF9_FPS} from './ref9';
 import {Trend, trendDefault, trendDuration, TREND_FPS} from './trend';
 import {Bal, balDefault, balDuration, BAL_FPS} from './bal';
 import {Gifts, giftsDefault, giftsDuration, GIFTS_FPS, sub2Default} from './gifts';
@@ -248,6 +249,15 @@ const Root = () => (
     height={1920}
     durationInFrames={trendDuration(trendDefault)}
     defaultProps={trendDefault}
+  />
+  <Composition
+    id="Ref9"
+    component={Ref9}
+    fps={REF9_FPS}
+    width={1080}
+    height={1920}
+    durationInFrames={ref9Duration(ref9Default)}
+    defaultProps={ref9Default}
   />
   </>
 );
