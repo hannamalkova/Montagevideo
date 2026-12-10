@@ -4,6 +4,7 @@ import {
   registerRoot, Composition, AbsoluteFill, OffthreadVideo, Sequence, Audio,
   staticFile, useVideoConfig,
 } from 'remotion';
+import {Mood, moodDefault, moodDuration, MOOD_FPS} from './mood';
 import {Ref9, ref9Default, ref9Duration, REF9_FPS} from './ref9';
 import {Trend, trendDefault, trendDuration, TREND_FPS} from './trend';
 import {Bal, balDefault, balDuration, BAL_FPS} from './bal';
@@ -258,6 +259,15 @@ const Root = () => (
     height={1920}
     durationInFrames={ref9Duration(ref9Default)}
     defaultProps={ref9Default}
+  />
+  <Composition
+    id="Mood"
+    component={Mood}
+    fps={MOOD_FPS}
+    width={1080}
+    height={1920}
+    durationInFrames={moodDuration(moodDefault)}
+    defaultProps={moodDefault}
   />
   </>
 );
