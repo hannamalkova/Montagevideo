@@ -13,7 +13,7 @@ SEGS = [  # (clip, start, dur, speed)
     ('IMG_8657', 5.0, 1.4, 1.5), ('IMG_8658', 4.0, 1.2, 1.5), ('IMG_8659', 15.0, 1.4, 2),  # assembly
     ('IMG_8660', 6.0, 1.2, 1), ('IMG_8664', 6.0, 1.2, 1), ('IMG_8665', 12.0, 1.6, 1.5),   # fluffing
     ('IMG_8667', 0.5, 1.2, 1), ('IMG_8668', 1.5, 1.2, 1), ('IMG_8669', 0.5, 1.4, 1),      # close-ups
-    ('IMG_8671', 2.0, 1.6, 1), ('IMG_8673', 3.0, 1.6, 1), ('IMG_8674', 1.4, 2.6, 1),      # reveal
+    ('IMG_8671', 2.0, 1.6, 1),  # reveal (v2: last two shots 8673, 8674 removed)
 ]
 parts = []
 for i, (n, ss, d, sp) in enumerate(SEGS):
@@ -25,6 +25,6 @@ for i, (n, ss, d, sp) in enumerate(SEGS):
 open('work/tree/list.txt', 'w').write(''.join(f"file '{p.split('/')[-1]}'\n" for p in parts))
 subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', 'work/tree/list.txt',
                 '-c:v', 'libx264', '-preset', 'slow', '-b:v', '10M', '-maxrate', '13M', '-bufsize', '20M', '-an',
-                '-movflags', '+faststart', 'output/tree_v1.mp4'], check=True)
-print(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', 'output/tree_v1.mp4'],
+                '-movflags', '+faststart', 'output/tree_v2.mp4'], check=True)
+print(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', 'output/tree_v2.mp4'],
                      capture_output=True, text=True).stdout.strip())
