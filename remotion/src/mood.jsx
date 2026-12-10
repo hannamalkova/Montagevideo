@@ -11,7 +11,7 @@ export const Mood = ({lines}) => (
   <AbsoluteFill style={{backgroundColor: 'black'}}>
     <OffthreadVideo src={staticFile('mood/base.mp4')} muted />
     <div style={{position: 'absolute', top: 850, left: 0, right: 0, textAlign: 'center', color: 'white',
-      fontFamily: 'Proxima Nova', fontWeight: 400, fontSize: 46, lineHeight: '54px',
+      fontFamily: 'Proxima Nova', fontWeight: 700, fontSize: 46, lineHeight: '54px',
       textShadow: '0 1px 3px rgba(0,0,0,0.6), 0 0 12px rgba(0,0,0,0.4)'}}>
       {lines.map((l, i) => <div key={i}>{l}</div>)}
     </div>
