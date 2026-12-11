@@ -13,9 +13,9 @@ export const snowDuration = (p) => Math.round(p.duration * SNOW_FPS);
 // Three depth layers: far (tiny, dim, slow), mid, near (big, soft, fast, few). Each flake drifts
 // sideways on a slow sine, tumbles a little, and wraps around vertically so the fall never ends.
 const LAYERS = [
-  {n: 380, size: [3, 6], speed: [70, 110], blur: 0.4, op: [0.35, 0.65], sway: 18},
-  {n: 150, size: [6, 11], speed: [130, 190], blur: 1.2, op: [0.55, 0.85], sway: 30},
-  {n: 22, size: [18, 34], speed: [260, 360], blur: 4.5, op: [0.35, 0.6], sway: 50},
+  {n: 90, size: [3, 6], speed: [70, 110], blur: 0.4, op: [0.35, 0.65], sway: 18},
+  {n: 30, size: [6, 11], speed: [130, 190], blur: 1.2, op: [0.55, 0.85], sway: 30},
+  {n: 4, size: [18, 30], speed: [260, 360], blur: 4.5, op: [0.35, 0.6], sway: 50},
 ];
 const Snow = () => {
   const fr = useCurrentFrame();
@@ -46,8 +46,10 @@ export const SnowReel = ({text}) => (
   <AbsoluteFill style={{backgroundColor: 'black'}}>
     <OffthreadVideo src={staticFile('snow/base.mp4')} muted />
     <Snow />
-    <div style={{position: 'absolute', top: 200, left: 0, right: 0, padding: '26px 70px', background: 'rgba(20,20,22,0.55)',
-      textAlign: 'center', color: 'white', fontFamily: 'Proxima Nova', fontWeight: 400, fontSize: 50, lineHeight: '62px'}}>
+    {/* v2: her usual caption — centred mid-frame, no band, soft shadow; snowfall reduced to a light flurry */}
+    <div style={{position: 'absolute', top: 1000, left: 110, right: 110, textAlign: 'center', color: 'white',
+      fontFamily: 'Proxima Nova', fontWeight: 400, fontSize: 52, lineHeight: '62px',
+      textShadow: '0 2px 6px rgba(0,0,0,0.55), 0 0 18px rgba(0,0,0,0.35)'}}>
       {text}
     </div>
     <Audio src={staticFile('snow/music.wav')} />
