@@ -4,6 +4,7 @@ import {
   registerRoot, Composition, AbsoluteFill, OffthreadVideo, Sequence, Audio,
   staticFile, useVideoConfig,
 } from 'remotion';
+import {SnowReel, snowDefault, snowDuration, SNOW_FPS} from './snow';
 import {Mood, moodDefault, moodDuration, MOOD_FPS} from './mood';
 import {Ref9, ref9Default, ref9Duration, REF9_FPS} from './ref9';
 import {Trend, trendDefault, trendDuration, TREND_FPS} from './trend';
@@ -268,6 +269,15 @@ const Root = () => (
     height={1920}
     durationInFrames={moodDuration(moodDefault)}
     defaultProps={moodDefault}
+  />
+  <Composition
+    id="Snow"
+    component={SnowReel}
+    fps={SNOW_FPS}
+    width={1080}
+    height={1920}
+    durationInFrames={snowDuration(snowDefault)}
+    defaultProps={snowDefault}
   />
   </>
 );
