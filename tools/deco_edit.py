@@ -2,7 +2,7 @@
 Same deeper grade as tree_edit.py (contrast S-curve, a touch more saturation, sharpening, soft vignette).
 Silent (music added in Instagram). Writes output/deco_v1.mp4."""
 import subprocess, sys
-G = ("eq=contrast=1.1:brightness=0.0:saturation=1.1:gamma=1.0,"
+G = ("eq=contrast=1.1:brightness=0.03:saturation=1.1:gamma=1.1,"
      "colorbalance=rs=0.015:bs=0.02:rm=0.02:bm=-0.02:rh=0.02:bh=-0.02,"
      "curves=all='0/0 0.12/0.09 0.5/0.51 0.88/0.91 1/1',unsharp=5:5:0.9,vignette=PI/7,format=yuv420p")
 SEGS = [  # (clip, start, dur, speed)
@@ -12,10 +12,10 @@ SEGS = [  # (clip, start, dur, speed)
     ('IMG_9486', 0.0, 1.5, 1), ('IMG_9488', 0.2, 1.4, 1), ('IMG_9489', 4.5, 1.8, 1),   # bead garland
     ('IMG_9490', 1.0, 1.4, 1),
     ('IMG_9495', 1.0, 1.6, 1), ('IMG_9497', 0.5, 1.5, 1), ('IMG_9503', 2.0, 1.5, 1),   # glass icicles
-    ('IMG_9499', 0.0, 1.5, 1), ('IMG_9500', 0.0, 1.5, 1.3), ('IMG_9501', 0.8, 3.0, 1),  # tree reveal (v2: real speed, was 1.5x)
+    ('IMG_9499', 0.0, 1.5, 1), ('IMG_9500', 0.0, 1.5, 1.3), ('IMG_9501_60', 0.6, 4.4, 0.5),  # tree reveal (v3: half speed from the 60 fps original, smooth)
     ('IMG_9509', 0.8, 2.6, 1),  # evening lights (v2: IMG_9507 removed)
 ]
-out = sys.argv[1] if len(sys.argv) > 1 else 'output/deco_v2.mp4'
+out = sys.argv[1] if len(sys.argv) > 1 else 'output/deco_v3.mp4'
 parts = []
 for i, (n, ss, d, sp) in enumerate(SEGS):
     p = f'work/deco/seg_{i:02d}.mp4'
