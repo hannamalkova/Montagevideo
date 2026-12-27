@@ -5,6 +5,7 @@ import {
   staticFile, useVideoConfig,
 } from 'remotion';
 import {SnowReel, snowDefault, snowDuration, SNOW_FPS} from './snow';
+import {HolidayReel, holidayDefault, holidayDuration, HOLIDAY_FPS} from './holiday';
 import {Mood, moodDefault, moodDuration, MOOD_FPS} from './mood';
 import {Ref9, ref9Default, ref9Duration, REF9_FPS} from './ref9';
 import {Trend, trendDefault, trendDuration, TREND_FPS} from './trend';
@@ -278,6 +279,15 @@ const Root = () => (
     height={1920}
     durationInFrames={snowDuration(snowDefault)}
     defaultProps={snowDefault}
+  />
+  <Composition
+    id="Holiday"
+    component={HolidayReel}
+    fps={HOLIDAY_FPS}
+    width={1080}
+    height={1920}
+    durationInFrames={holidayDuration(holidayDefault)}
+    defaultProps={holidayDefault}
   />
   </>
 );
