@@ -13,3 +13,4 @@ source/
 work/
 output/
 remotion/public/
+__pycache__/
