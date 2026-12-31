@@ -1,13 +1,15 @@
 """Year-recap reel (her CapCut export): month caption carried across every shot of its month,
 over-long shots shortened. Captions already burned in are kept; frames without one get the
-same caption rendered in Proxima Nova (tools/year_caption.py). Writes output/year_v1.mp4."""
+same caption rendered in Proxima Nova (tools/year_caption.py). v2: shots at 28.6-32.6 s of v1 removed (christening close-ups), every frame AI-upscaled
+(Real-ESRGAN via tools/upscale.py, 360-px model input). Writes output/year_v2.mp4."""
 import subprocess, numpy as np
 from PIL import Image
 import importlib.util, sys
 spec = importlib.util.spec_from_file_location('yc', 'tools/year_caption.py'); yc = importlib.util.module_from_spec(spec); spec.loader.exec_module(yc)
 
 SRC = sys.argv[1]
-OUT = sys.argv[2] if len(sys.argv) > 2 else 'output/year_v1.mp4'
+OUT = sys.argv[2] if len(sys.argv) > 2 else 'output/year_v2.mp4'
+DROP = {34.9, 36.2, 37.7333, 39.2333}   # shot starts removed in v2
 FPS, CAP = 30, 1.0          # longest a shot may stay (s); the intro and the last shot keep their length
 W = 'work/year'
 # shots (scene cuts, s)
@@ -45,14 +47,19 @@ for k, (m, frames) in enumerate(need.items()):
 keep = []
 for i, (s, e) in enumerate(zip(CUTS, CUTS[1:])):
     fs, fe = round(s * FPS), round(e * FPS)
+    if s in DROP: continue
     if i > 0 and i < len(CUTS) - 2 and fe - fs > CAP * FPS: fe = fs + round(CAP * FPS)
     keep.append((fs, fe - 1))
 sel = '+'.join(f'between(n,{x},{y})' for x, y in keep)
-fc.append(f"[{last}]select='{sel}',setpts=N/{FPS}/TB,scale=1080:1920:flags=lanczos,format=yuv420p[out]")
+fc.append(f"[{last}]select='{sel}',setpts=N/{FPS}/TB,format=yuv420p[out]")
 dur = sum(y - x + 1 for x, y in keep) / FPS
 open(f'{W}/fc.txt', 'w').write(';'.join(fc))
 subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', *inputs, '-filter_complex_script', f'{W}/fc.txt', '-map', '[out]',
-                '-map', '0:a', '-af', f'afade=t=out:st={dur - 1.5:.3f}:d=1.5', '-t', f'{dur:.3f}',
+                '-c:v', 'libx264', '-crf', '10', '-preset', 'medium', f'{W}/edit720.mp4'], check=True)
+# 4. AI upscale every frame to 1080x1920, then add her music (from the start, faded at the new end)
+subprocess.run(['python3', 'tools/upscale.py', f'{W}/edit720.mp4', f'{W}/edit_up.mp4'], check=True, env={**__import__('os').environ, 'UPSCALE_IN_W': '360'})
+subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', f'{W}/edit_up.mp4', '-i', SRC, '-map', '0:v', '-map', '1:a',
+                '-af', f'afade=t=out:st={dur - 1.5:.3f}:d=1.5', '-t', f'{dur:.3f}',
                 '-c:v', 'libx264', '-preset', 'slow', '-b:v', '10M', '-maxrate', '13M', '-bufsize', '20M',
                 '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', OUT], check=True)
 print('duration', dur, 'overlaid frames', {m: len(v) for m, v in need.items()})
