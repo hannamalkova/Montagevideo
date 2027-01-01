@@ -3,7 +3,7 @@ import {AbsoluteFill, OffthreadVideo, Audio, Sequence, staticFile} from 'remotio
 
 export const PLAN_FPS = 30;
 // "план на 2027" — reference layout: ~40 fast cuts (self-care, beauty, health, style), caption
-// mid-frame from the 4th frame: bold title, gap, three regular lines. Reference sound, her Proxima Nova.
+// mid-frame from the first frame: bold title, gap, three regular lines. Reference sound, her Proxima Nova.
 export const planDefault = {
   title: 'план на 2027',
   lines: ['зробити з себе', 'ту, в яку', 'закохаюся сама'],
@@ -18,7 +18,7 @@ export const PlanReel = ({title, lines}) => (
   <AbsoluteFill style={{backgroundColor: 'black'}}>
     <OffthreadVideo src={staticFile('me/edit.mp4')} muted style={{width: 1080, height: 1920}} />
     <Audio src={staticFile('me/music.wav')} />
-    <Sequence from={3}>
+    <Sequence from={0}>
       <div style={{...base, top: 944, fontFamily: 'Proxima Nova', fontWeight: 700, fontSize: 42, lineHeight: '52px'}}>{title}</div>
       {lines.map((l, i) => (
         <div key={l} style={{...base, top: 1055 + i * 47, fontFamily: 'Proxima Nova', fontWeight: 400, fontSize: 37, lineHeight: '48px'}}>{l}</div>
