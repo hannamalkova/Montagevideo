@@ -5,6 +5,7 @@ import {
   staticFile, useVideoConfig,
 } from 'remotion';
 import {SnowReel, snowDefault, snowDuration, SNOW_FPS} from './snow';
+import {MumReel, mumDefault, mumDuration, MUM_FPS} from './samemum';
 import {PlanReel, planDefault, planDuration, PLAN_FPS} from './plan2027';
 import {HolidayReel, holidayDefault, holidayDuration, HOLIDAY_FPS} from './holiday';
 import {Mood, moodDefault, moodDuration, MOOD_FPS} from './mood';
@@ -298,6 +299,15 @@ const Root = () => (
     height={1920}
     durationInFrames={planDuration(planDefault)}
     defaultProps={planDefault}
+  />
+  <Composition
+    id="SameMum"
+    component={MumReel}
+    fps={MUM_FPS}
+    width={1080}
+    height={1920}
+    durationInFrames={mumDuration(mumDefault)}
+    defaultProps={mumDefault}
   />
   </>
 );
