@@ -4,10 +4,10 @@ CUTS = [0, 3.06667, 6.3, 9.2, 12.2333, 15.2667, 18.36]
 S = 'work/f1scan/'
 SHOTS = [  # (clip, start s, extra filter) — tired / happy alternating
     (S + 'f1_116.mp4', 13.8, ''),
-    (S + 'f1_147.mp4', 17.5, 'eq=brightness=0.06:gamma=1.25:saturation=1.05,'),
+    (S + 'f1_147.mp4', 17.5, ''),
     (S + 'f1_181.mp4', 4.0, ''),
     (S + 'f1_131.mp4', 1.5, 'eq=brightness=0.02:gamma=1.2:contrast=1.12:saturation=1.1,'),
-    (S + 'f1_110.mp4', 19.5, 'eq=brightness=0.04:gamma=1.2,'),
+    (S + 'f1_110.mp4', 19.5, 'eq=contrast=1.1:brightness=-0.02:gamma=0.97:saturation=1.08,curves=all=0/0 0.25/0.22 0.75/0.76 1/1,vignette=PI/6,'),
     (S + 'f1_105.mp4', 1.8, ''),
 ]
 os.makedirs('work/mum', exist_ok=True)
