@@ -5,6 +5,7 @@ import {
   staticFile, useVideoConfig,
 } from 'remotion';
 import {SnowReel, snowDefault, snowDuration, SNOW_FPS} from './snow';
+import {PlanReel, planDefault, planDuration, PLAN_FPS} from './plan2027';
 import {HolidayReel, holidayDefault, holidayDuration, HOLIDAY_FPS} from './holiday';
 import {Mood, moodDefault, moodDuration, MOOD_FPS} from './mood';
 import {Ref9, ref9Default, ref9Duration, REF9_FPS} from './ref9';
@@ -288,6 +289,15 @@ const Root = () => (
     height={1920}
     durationInFrames={holidayDuration(holidayDefault)}
     defaultProps={holidayDefault}
+  />
+  <Composition
+    id="Plan2027"
+    component={PlanReel}
+    fps={PLAN_FPS}
+    width={1080}
+    height={1920}
+    durationInFrames={planDuration(planDefault)}
+    defaultProps={planDefault}
   />
   </>
 );
